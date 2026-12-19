@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Override Studio</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">{ }</span>
+        <div class="brand-text">
+          <h1>CSS Override</h1>
+          <span id="siteHost" class="site-host">Đang tải...</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="pause-pill" title="Tạm dừng toàn bộ quy tắc trên mọi trang">
+          <input type="checkbox" id="globalPauseToggle" />
+          <span id="globalPauseLabel">Đang bật</span>
+        </label>
+        <button id="openOptionsBtn" class="icon-btn" title="Quản lý tất cả quy tắc">⚙</button>
+      </div>
+    </header>
+
+    <section id="restrictedView" class="restricted-view hidden">
+      <div class="restricted-card">
+        <p class="restricted-title">Trang hệ thống không hỗ trợ chỉnh sửa</p>
+        <p class="restricted-desc">
+          Trình duyệt chặn can thiệp trên các trang nội bộ (<code>chrome://</code>, <code>edge://</code>, Cửa hàng tiện ích).
+        </p>
+        <button id="restrictedOptionsBtn" class="btn btn-primary">Mở trình quản lý quy tắc</button>
+      </div>
+    </section>
+
+    <main id="editorView" class="main">
+      <div class="toolbar">
+        <button id="pickElementBtn" class="btn btn-primary flex-1">
+          <span>🎯</span> Chọn phần tử trên trang
+        </button>
+        <button id="resetPageBtn" class="btn btn-danger-outline" title="Xóa toàn bộ quy tắc của trang hiện tại">
+          Đặt lại trang
+        </button>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title" id="editorModeLabel">Tạo quy tắc mới</span>
+          <button id="cancelEditBtn" class="link-btn hidden">Hủy sửa</button>
+        </div>
+
+        <div class="field">
+          <label for="ruleNameInput">Tên gợi nhớ (tùy chọn)</label>
+          <input id="ruleNameInput" type="text" placeholder="VD: Ẩn banner quảng cáo" />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="selectorInput">CSS Selector (để trống nếu viết CSS toàn trang)</label>
+            <span id="selectorError" class="error-text hidden"></span>
+          </div>
+          <input id="selectorInput" type="text" class="mono" placeholder="VD: #header, .ad-box, h1" />
+        </div>
+
+        <div class="quick-grid">
+          <div class="field">
+            <label for="colorInput">Màu chữ</label>
+            <div class="color-row">
+              <input id="colorPicker" type="color" value="#000000" />
+              <input id="colorInput" type="text" class="mono" placeholder="#ffffff" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bgColorInput">Màu nền</label>
+            <div class="color-row">
+              <input id="bgColorPicker" type="color" value="#ffffff" />
+              <input id="bgColorInput" type="text" class="mono" placeholder="#0f172a" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fontSizeInput">Cỡ chữ</label>
+            <input id="fontSizeInput" type="text" class="mono" placeholder="16px, 1.2rem" />
+          </div>
+
+          <div class="field">
+            <label for="widthInput">Chiều rộng (Width)</label>
+            <input id="widthInput" type="text" class="mono" placeholder="100%, 400px" />
+          </div>
+
+          <div class="field">
+            <label for="heightInput">Chiều cao (Height)</label>
+            <input id="heightInput" type="text" class="mono" placeholder="auto, 200px" />
+          </div>
+
+          <div class="field">
+            <label for="paddingInput">Lề trong (Padding)</label>
+            <input id="paddingInput" type="text" class="mono" placeholder="8px 12px" />
+          </div>
+
+          <div class="field">
+            <label for="marginInput">Lề ngoài (Margin)</label>
+            <input id="marginInput" type="text" class="mono" placeholder="0 auto" />
+          </div>
+
+          <div class="field checkbox-field">
+            <label class="checkbox-label">
+              <input id="hiddenCheckbox" type="checkbox" />
+              <span>Ẩn phần tử (display: none)</span>
+            </label>
+            <label class="checkbox-label">
+              <input id="importantCheckbox" type="checkbox" checked />
+              <span>Ưu tiên cao (!important)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="customCssInput">CSS tùy chỉnh</label>
+            <span id="cssError" class="error-text hidden"></span>
+          </div>
+          <textarea
+            id="customCssInput"
+            class="mono"
+            rows="3"
+            placeholder="border-radius: 8px;&#10;box-shadow: 0 2px 8px rgba(0,0,0,0.1);"
+          ></textarea>
+        </div>
+
+        <div class="save-row">
+          <select id="scopeSelect" title="Phạm vi áp dụng quy tắc">
+            <option value="domain">Theo tên miền</option>
+            <option value="exact_url">Chỉ URL hiện tại</option>
+          </select>
+          <button id="clearDraftBtn" class="btn btn-secondary">Xóa nháp</button>
+          <button id="saveRuleBtn" class="btn btn-primary">Lưu quy tắc</button>
+        </div>
+        <div id="statusMessage" class="status-msg hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Quy tắc đang lưu (<span id="ruleCount">0</span>)</span>
+          <label class="switch-inline" title="Bật/tắt toàn bộ quy tắc cho trang này">
+            <input type="checkbox" id="siteEnabledToggle" checked />
+            <span>Áp dụng cho trang</span>
+          </label>
+        </div>
+        <ul id="rulesList" class="rules-list"></ul>
+        <p id="emptyRulesMsg" class="empty-msg">Chưa có quy tắc nào cho trang này.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/url-matcher.js"></script>
+  <script src="../shared/css-compiler.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

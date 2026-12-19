@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý CSS Override Studio</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">{ }</span>
+        <div>
+          <h1>CSS Override Studio — Trình quản lý quy tắc</h1>
+          <p class="subtitle">Quản lý tất cả các trang web, tạm dừng toàn cục và sao lưu dữ liệu</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="toggle-card">
+          <input type="checkbox" id="globalPauseCheckbox" />
+          <span id="globalPauseText">Đang hoạt động</span>
+        </label>
+        <button id="exportBtn" class="btn btn-secondary">Xuất JSON</button>
+        <button id="importBtn" class="btn btn-primary">Nhập JSON</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+      </div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <section class="controls-bar">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Tìm theo tên miền, đường dẫn, tên quy tắc hoặc CSS selector..."
+      />
+      <div class="stats" id="statsLabel">0 trang • 0 quy tắc</div>
+    </section>
+
+    <main id="sitesContainer" class="sites-grid"></main>
+
+    <div id="emptyState" class="empty-state hidden">
+      <h2>Chưa có quy tắc CSS nào được lưu</h2>
+      <p>Hãy mở một trang web bất kỳ, nhấp vào biểu tượng tiện ích trên thanh công cụ để bắt đầu chọn phần tử và chỉnh sửa CSS.</p>
+    </div>
+  </div>
+
+  <!-- Edit Rule Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Chỉnh sửa quy tắc CSS</h3>
+        <button id="closeModalBtn" class="close-btn">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="editName">Tên quy tắc</label>
+          <input type="text" id="editName" />
+        </div>
+        <div class="field">
+          <label for="editSelector">CSS Selector</label>
+          <input type="text" id="editSelector" class="mono" />
+        </div>
+        <div class="field">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="editImportant" />
+            <span>Ưu tiên cao (!important)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="editCustomCss">CSS tùy chỉnh</label>
+          <textarea id="editCustomCss" rows="6" class="mono"></textarea>
+        </div>
+        <p id="modalError" class="error-text hidden"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelModalBtn" class="btn btn-secondary">Hủy</button>
+        <button id="saveModalBtn" class="btn btn-primary">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/url-matcher.js"></script>
+  <script src="../shared/css-compiler.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
